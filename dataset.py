@@ -162,8 +162,12 @@ class Straw6DDataset(Dataset):
                     gx = min(max(gx, 0), grid_w - 1)
                     gy = min(max(gy, 0), grid_h - 1)
 
+                    # 计算相对于 Grid Cell 左上角的偏移量 (Relative Offset)
+                    rel_u = center_u - gx * 32.0
+                    rel_v = center_v - gy * 32.0
+
                     # 构建 22 维向量
-                    vec_center  = [center_u, center_v]
+                    vec_center  = [rel_u, rel_v]
                     vec_offsets = []
                     for i in range(8):
                         vec_offsets.extend([pts_2d[i][0] - center_u,
